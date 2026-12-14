@@ -244,8 +244,8 @@ defmodule AnalyticsTest do
     assert ^error = ExTypesense.delete_analytics_rule(name, conn: map_conn)
   end
 
-  @tag ["29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": false]
-  test "error (v29.0): flush analytics", %{conn: conn, map_conn: map_conn} do
+  @tag ["29.1": true, "29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": false]
+  test "error (v29.1): flush analytics", %{conn: conn, map_conn: map_conn} do
     error = {:error, %ApiResponse{message: "Not Found"}}
     assert ^error = ExTypesense.flush_analytics()
     assert ^error = ExTypesense.flush_analytics([])
@@ -253,7 +253,7 @@ defmodule AnalyticsTest do
     assert ^error = ExTypesense.flush_analytics(map_conn: map_conn)
   end
 
-  @tag ["29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": true]
+  @tag ["29.1": true, "29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": true]
   test "error: create analytics rule with non-existent collection", %{
     conn: conn,
     map_conn: map_conn
@@ -281,8 +281,8 @@ defmodule AnalyticsTest do
     assert {:error, _} = ExTypesense.create_analytics_rule(body, conn: map_conn)
   end
 
-  @tag ["29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": true]
-  test "success (v29.0): upsert analytics rule", %{conn: conn, map_conn: map_conn} do
+  @tag ["29.1": true, "29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": true]
+  test "success (v29.1): upsert analytics rule", %{conn: conn, map_conn: map_conn} do
     name = "product_no_hits"
 
     body =
@@ -309,7 +309,7 @@ defmodule AnalyticsTest do
              ExTypesense.upsert_analytics_rule(name, body, conn: map_conn)
   end
 
-  @tag ["29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": true]
+  @tag ["29.1": true, "29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": true]
   test "error: create analytics rule with wrong field" do
     name = "products_test_query"
     field_name = "wrong_field"
@@ -338,13 +338,14 @@ defmodule AnalyticsTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
     "27.0": true,
     "26.0": true
   ]
-  test "success (v29.0): list analytics rules", %{conn: conn, map_conn: map_conn} do
+  test "success (v29.1): list analytics rules", %{conn: conn, map_conn: map_conn} do
     case ExTypesense.list_analytics_rules() do
       {:ok, []} ->
         assert {:ok, []} = ExTypesense.list_analytics_rules([])
@@ -358,7 +359,7 @@ defmodule AnalyticsTest do
     end
   end
 
-  @tag ["29.0": true, "28.0": true, "27.1": false, "27.0": false, "26.0": false]
+  @tag ["29.1": true, "29.0": true, "28.0": true, "27.1": false, "27.0": false, "26.0": false]
   test "success (v28.0) : get analytics events", %{conn: conn, map_conn: map_conn} do
     events_response = {:ok, %AnalyticsEventsResponse{events: []}}
 
@@ -368,8 +369,8 @@ defmodule AnalyticsTest do
     assert ^events_response = ExTypesense.get_analytics_events(map_conn: map_conn)
   end
 
-  @tag ["29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": false]
-  test "success (v29.0): get analytics status", %{conn: conn, map_conn: map_conn} do
+  @tag ["29.1": true, "29.0": true, "28.0": true, "27.1": true, "27.0": true, "26.0": false]
+  test "success (v29.1): get analytics status", %{conn: conn, map_conn: map_conn} do
     reason = {:error, %ApiResponse{message: "Not Found"}}
     assert ^reason = ExTypesense.get_analytics_status()
     assert ^reason = ExTypesense.get_analytics_status([])
@@ -377,8 +378,8 @@ defmodule AnalyticsTest do
     assert ^reason = ExTypesense.get_analytics_status(map_conn: map_conn)
   end
 
-  @tag ["29.0": true, "28.0": true, "27.1": true, "27.0": true]
-  test "success (v29.0): create analytics rule and event", %{conn: conn, map_conn: map_conn} do
+  @tag ["29.1": true, "29.0": true, "28.0": true, "27.1": true, "27.0": true]
+  test "success (v29.1): create analytics rule and event", %{conn: conn, map_conn: map_conn} do
     name = "product_popularity"
 
     event_name = "products_click_event#{System.unique_integer()}"

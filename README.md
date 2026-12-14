@@ -63,6 +63,12 @@
       src="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v30.0.yml/badge.svg"
     >
   </a>
+  <a href="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v29.1.yml">
+    <img
+      alt="CI for v29.0"
+      src="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v29.1.yml/badge.svg"
+    >
+  </a>
   <a href="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v29.0.yml">
     <img
       alt="CI for v29.0"

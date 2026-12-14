@@ -51,6 +51,7 @@ defmodule StopwordsTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -88,6 +89,7 @@ defmodule StopwordsTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -104,6 +106,7 @@ defmodule StopwordsTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -122,11 +125,11 @@ defmodule StopwordsTest do
     assert {:ok, %StopwordsSetSchema{id: ^stop_id}} = ExTypesense.upsert_stopword(stop_id, body)
 
     case ExTypesense.delete_stopword(stop_id) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, map} === {:ok, %{"id" => stop_id}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, struct} === {:ok, %OpenApiTypesense.Stopwords{id: stop_id}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, map} === {:ok, %{"id" => stop_id}}
     end
 
     assert {:error, %ApiResponse{message: "Stopword `stopword_set_countries` not found."}} =

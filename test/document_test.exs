@@ -69,6 +69,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -107,6 +108,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -145,6 +147,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -162,6 +165,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -191,6 +195,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -213,6 +218,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -229,6 +235,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -259,11 +266,11 @@ defmodule DocumentTest do
     updated_struct = %{person | name: "Dobert Rowney Jr."}
 
     case ExTypesense.update_document(updated_struct) do
+      {:ok, struct} when is_struct(struct) ->
+        assert {:ok, %OpenApiTypesense.Documents{num_deleted: nil, num_updated: 1}}
+
       {:ok, map} when is_map(map) ->
         {:ok, %{"num_updated" => 1}}
-
-      {:ok, struct} when is_map(struct) ->
-        assert {:ok, %OpenApiTypesense.Documents{num_deleted: nil, num_updated: 1}}
     end
 
     assert {:ok, _} =
@@ -278,6 +285,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -312,6 +320,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -329,27 +338,27 @@ defmodule DocumentTest do
     assert {:ok, %{id: ^id}} = ExTypesense.delete_document(schema.name, id)
 
     case ExTypesense.delete_document(document, []) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 0}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 0}}
     end
 
     case ExTypesense.delete_document(document, conn: conn) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 0}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 0}}
     end
 
     case ExTypesense.delete_document(document, conn: map_conn) do
+      {:ok, struct} when is_struct(struct) ->
+        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
+
       {:ok, map} when is_map(map) ->
         assert {:ok, %{"num_deleted" => 0}}
-
-      {:ok, struct} when is_map(struct) ->
-        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
     end
 
     assert {:error, _} = ExTypesense.delete_document(schema.name, id, ignore_not_found: false)
@@ -367,19 +376,19 @@ defmodule DocumentTest do
     assert {:ok, _} = ExTypesense.index_document(person)
 
     case ExTypesense.delete_document(person) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 1}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 1}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 1}}
     end
 
     case ExTypesense.delete_document(person, []) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 0}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 0}}
     end
 
     assert {:ok, _} = ExTypesense.delete_document(person, conn: conn)
@@ -390,6 +399,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -403,27 +413,27 @@ defmodule DocumentTest do
              ExTypesense.index_document(person)
 
     case ExTypesense.delete_document(person) do
+      {:ok, struct} when is_struct(struct) ->
+        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 1}}
+
       {:ok, map} when is_map(map) ->
         assert {:ok, %{"num_deleted" => 1}}
-
-      {:ok, struct} when is_map(struct) ->
-        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 1}}
     end
 
     case ExTypesense.delete_document(person) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 0}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 1}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 0}}
     end
 
     case ExTypesense.delete_document(person, conn: conn) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 0}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 0}}
     end
 
     assert {:ok, _} = ExTypesense.delete_document(person, conn: map_conn)
@@ -432,6 +442,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -477,6 +488,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -513,6 +525,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -525,11 +538,11 @@ defmodule DocumentTest do
     assert {:ok, _} = ExTypesense.index_document(person)
 
     case ExTypesense.delete_all_documents(Person) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 1}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 1, num_updated: nil}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 1}}
     end
 
     assert {:ok, _} = ExTypesense.delete_all_documents(Person, conn: conn)
@@ -539,6 +552,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -589,6 +603,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -607,11 +622,11 @@ defmodule DocumentTest do
     opts = [filter_by: "id:!=''"]
 
     case ExTypesense.update_documents_by_query(schema.name, body, opts) do
+      {:ok, struct} when is_struct(struct) ->
+        assert {:ok, %OpenApiTypesense.Documents{num_updated: 2}}
+
       {:ok, map} when is_map(map) ->
         {:ok, %{"num_updated" => 2}}
-
-      {:ok, struct} when is_map(struct) ->
-        assert {:ok, %OpenApiTypesense.Documents{num_updated: 2}}
     end
 
     opts = Keyword.put(opts, :conn, conn)
@@ -630,11 +645,11 @@ defmodule DocumentTest do
     body = %{country: "LU"}
 
     case ExTypesense.update_documents_by_query(Person, body, opts) do
+      {:ok, struct} when is_struct(struct) ->
+        assert {:ok, %OpenApiTypesense.Documents{num_updated: 2}}
+
       {:ok, map} when is_map(map) ->
         {:ok, %{"num_updated" => 2}}
-
-      {:ok, struct} when is_map(struct) ->
-        assert {:ok, %OpenApiTypesense.Documents{num_updated: 2}}
     end
 
     assert {:ok, _} = ExTypesense.update_documents_by_query(Person, body, opts)
@@ -644,6 +659,7 @@ defmodule DocumentTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -661,36 +677,37 @@ defmodule DocumentTest do
              ExTypesense.index_document(john_foe)
 
     case ExTypesense.delete_documents_by_query(Person, filter_by: "persons_id:>=0") do
+      {:ok, struct} when is_struct(struct) ->
+        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 2}}
+
       {:ok, map} when is_map(map) ->
         assert {:ok, %{"num_deleted" => 2}}
-
-      {:ok, struct} when is_map(struct) ->
-        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 2}}
     end
 
     case ExTypesense.delete_documents_by_query(Person, filter_by: "persons_id:>=0", conn: conn) do
+      {:ok, struct} when is_struct(struct) ->
+        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
+
       {:ok, map} when is_map(map) ->
         {:ok, %{"num_deleted" => 0}}
-
-      {:ok, struct} when is_map(struct) ->
-        assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
     end
 
     case ExTypesense.delete_documents_by_query(Person,
            filter_by: "persons_id:>=0",
            conn: map_conn
          ) do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 0}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 0}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 0}}
     end
   end
 
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -715,11 +732,11 @@ defmodule DocumentTest do
              ExTypesense.import_documents(schema.name, documents)
 
     case ExTypesense.delete_documents_by_query(schema.name, filter_by: "doc_companies_id:>=0") do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"num_deleted" => 2}}
-
       {:ok, struct} when is_struct(struct) ->
         assert {:ok, %OpenApiTypesense.Documents{num_deleted: 2}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"num_deleted" => 2}}
     end
   end
 end

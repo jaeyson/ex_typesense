@@ -33,6 +33,7 @@ defmodule StemmingTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": false,
@@ -73,6 +74,7 @@ defmodule StemmingTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": false,
@@ -81,11 +83,11 @@ defmodule StemmingTest do
   ]
   test "success: list stemming dictionaries", %{conn: conn, map_conn: map_conn} do
     case ExTypesense.list_stemming_dictionaries() do
-      {:ok, map} when is_map(map) ->
-        assert {:ok, %{"dictionaries" => []}}
-
       {:ok, %OpenApiTypesense.Stemming{}} ->
         assert {:ok, %OpenApiTypesense.Stemming{}}
+
+      {:ok, map} when is_map(map) ->
+        assert {:ok, %{"dictionaries" => []}}
     end
 
     assert {:ok, _} = ExTypesense.list_stemming_dictionaries([])
@@ -96,6 +98,7 @@ defmodule StemmingTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": false,
@@ -112,6 +115,7 @@ defmodule StemmingTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": false,
