@@ -45,8 +45,7 @@ defmodule ExTypesense.MixProject do
       {:excoveralls, "~> 0.18", only: :test, runtime: false},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
-      # {:open_api_typesense, "~> 1.3.6"},
-      {:open_api_typesense, path: "/Users/jaeyson/Documents/Github/open_api_typesense"},
+      {:open_api_typesense, "~> 1.3"},
       {:ecto, "~> 3.15"}
     ]
   end

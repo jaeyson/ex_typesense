@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Chore
 * In some tests, pattern matching struct has to come first before map.
 * Add missing ci_v29.1.yml test runner.
+* Update ci yaml files.
 
 ### Fixed
 * Issues with union search [#72](https://github.com/jaeyson/ex_typesense/issues/72). Thank you [@florianbrinkmann](https://github.com/florianbrinkmann) and [@vvdgro](https://github.com/vvdgro) for pointing it out!.
