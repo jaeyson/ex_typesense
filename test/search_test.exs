@@ -538,12 +538,14 @@ defmodule SearchTest do
       }
     ]
 
-    assert {:ok, %MultiSearchResult{results: [%{hits: _results} | _rest]}} =
+    assert {:ok, %MultiSearchResult{results: [%{hits: non_union_results} | _rest]}} =
              ExTypesense.multi_search(searches, union: false, conn: map_conn)
+
+    assert [%{document: %{shoe_type: "outdoor"}} | _rest] = non_union_results
 
     assert {:ok, %MultiSearchResult{results: [%{hits: results} | _rest]}} =
              ExTypesense.multi_search(searches, union: true, conn: conn)
 
-    assert [%{document: %{shoe_type: "hiking"}} | _rest] = results
+    assert Enum.sort(Enum.map(results, & &1.document.shoe_type)) == ["hiking", "outdoor"]
   end
 end

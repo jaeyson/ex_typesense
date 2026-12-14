@@ -10,10 +10,10 @@
     width="230">
   <source
     media="(prefers-color-scheme: dark)"
-    srcset="https://github.com/elixir-lang/elixir-lang.github.com/raw/main/images/logo/logo-dark.png">
+    srcset="https://elixir-lang.org/downloads/logos/elixir-dark.svg">
   <img
     alt="Elixir logo"
-    src="https://github.com/elixir-lang/elixir-lang.github.com/raw/main/images/logo/logo.png"
+    src="https://elixir-lang.org/downloads/logos/elixir-light.svg"
     width="130">
 </p>
 
