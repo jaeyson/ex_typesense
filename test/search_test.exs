@@ -10,6 +10,7 @@ defmodule SearchTest do
   alias OpenApiTypesense.Connection
   alias OpenApiTypesense.MultiSearchResult
   alias OpenApiTypesense.SearchResult
+  alias OpenApiTypesense.SearchResultHit
 
   @embedding MultiSearch.vector_embeddings()
 
@@ -545,6 +546,10 @@ defmodule SearchTest do
 
     assert {:ok, %MultiSearchResult{results: [%{hits: results} | _rest]}} =
              ExTypesense.multi_search(searches, union: true, conn: conn)
+
+    assert length(results) === 2
+
+    assert [%SearchResultHit{collection: ^coll_name} | _rest] = results
 
     assert Enum.sort(Enum.map(results, & &1.document.shoe_type)) == ["hiking", "outdoor"]
   end
