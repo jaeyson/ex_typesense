@@ -10,10 +10,10 @@
     width="230">
   <source
     media="(prefers-color-scheme: dark)"
-    srcset="https://github.com/elixir-lang/elixir-lang.github.com/raw/main/images/logo/logo-dark.png">
+    srcset="https://elixir-lang.org/downloads/logos/elixir-dark.svg">
   <img
     alt="Elixir logo"
-    src="https://github.com/elixir-lang/elixir-lang.github.com/raw/main/images/logo/logo.png"
+    src="https://elixir-lang.org/downloads/logos/elixir-light.svg"
     width="130">
 </p>
 
@@ -61,6 +61,12 @@
     <img
       alt="CI for v30.0"
       src="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v30.0.yml/badge.svg"
+    >
+  </a>
+  <a href="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v29.1.yml">
+    <img
+      alt="CI for v29.0"
+      src="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v29.1.yml/badge.svg"
     >
   </a>
   <a href="https://github.com/jaeyson/ex_typesense/actions/workflows/ci_v29.0.yml">

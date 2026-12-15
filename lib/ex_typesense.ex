@@ -110,14 +110,14 @@ defmodule ExTypesense do
   defdelegate clone_collection(src_coll, new_coll), to: ExTypesense.Collection
   defdelegate clone_collection(src_coll, new_coll, opts), to: ExTypesense.Collection
 
-  defdelegate get_collection(name), to: ExTypesense.Collection
+  defdelegate get_collection(coll_name), to: ExTypesense.Collection
   defdelegate get_collection(coll_name, opts), to: ExTypesense.Collection
 
-  defdelegate drop_collection(name), to: ExTypesense.Collection
-  defdelegate drop_collection(name, opts), to: ExTypesense.Collection
+  defdelegate drop_collection(coll_name), to: ExTypesense.Collection
+  defdelegate drop_collection(coll_name, opts), to: ExTypesense.Collection
 
-  defdelegate update_collection_fields(name, fields), to: ExTypesense.Collection
-  defdelegate update_collection_fields(name, fields, opts), to: ExTypesense.Collection
+  defdelegate update_collection_fields(coll_name, fields), to: ExTypesense.Collection
+  defdelegate update_collection_fields(coll_name, fields, opts), to: ExTypesense.Collection
   ##########################################################
   # end collection-specific tasks
   ##########################################################

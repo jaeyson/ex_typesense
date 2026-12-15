@@ -339,8 +339,8 @@ defmodule ExTypesense.Collection do
         ) ::
           {:ok, OpenApiTypesense.CollectionUpdateSchema.t()}
           | {:error, OpenApiTypesense.ApiResponse.t()}
-  def update_collection_fields(name, fields) do
-    update_collection_fields(name, fields, [])
+  def update_collection_fields(coll_name, fields) do
+    update_collection_fields(coll_name, fields, [])
   end
 
   @doc """
@@ -369,12 +369,12 @@ defmodule ExTypesense.Collection do
           {:ok, OpenApiTypesense.CollectionUpdateSchema.t()}
           | {:error, OpenApiTypesense.ApiResponse.t()}
   def update_collection_fields(module, fields, opts) when is_atom(module) do
-    name = module.__schema__(:source)
-    update_collection_fields(name, fields, opts)
+    coll_name = module.__schema__(:source)
+    update_collection_fields(coll_name, fields, opts)
   end
 
-  def update_collection_fields(name, fields, opts) when is_binary(name) do
-    OpenApiTypesense.Collections.update_collection(name, fields, opts)
+  def update_collection_fields(coll_name, fields, opts) when is_binary(coll_name) do
+    OpenApiTypesense.Collections.update_collection(coll_name, fields, opts)
   end
 
   @doc """
@@ -422,12 +422,12 @@ defmodule ExTypesense.Collection do
           {:ok, OpenApiTypesense.CollectionResponse.t()}
           | {:error, OpenApiTypesense.ApiResponse.t()}
   def drop_collection(module, opts) when is_atom(module) do
-    name = module.__schema__(:source)
-    drop_collection(name, opts)
+    coll_name = module.__schema__(:source)
+    drop_collection(coll_name, opts)
   end
 
-  def drop_collection(name, opts) when is_binary(name) do
-    OpenApiTypesense.Collections.delete_collection(name, opts)
+  def drop_collection(coll_name, opts) when is_binary(coll_name) do
+    OpenApiTypesense.Collections.delete_collection(coll_name, opts)
   end
 
   @doc """

@@ -10,6 +10,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   # https://docs.github.com/en/actions/managing-workflow-runs/skipping-workflow-runs
   # Workflows that would otherwise be triggered using `on: push` or
@@ -23,7 +26,7 @@ jobs:
   # - [actions skip]
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: review
 
     env:
@@ -49,7 +52,7 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@v7.0.0
 
       - name: Check for misspellings
         uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579
@@ -90,13 +93,13 @@ jobs:
           echo "Typesense healthcheck elapsed: ${elapsed}s"
 
       - name: Setup Elixir/OTP
-        uses: erlef/setup-beam@fc68ffb90438ef2936bbb3251622353b3dcb2f93
+        uses: erlef/setup-beam@v1.24.1
         with:
           otp-version: ${{matrix.otp}}
           elixir-version: ${{matrix.elixir}}
 
       - name: Cache dependencies/builds
-        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        uses: actions/cache@v6.1.0
         with:
           path: |
             deps
@@ -145,5 +148,7 @@ jobs:
         if: ${{ matrix.lint }}
 
       - name: Post test coverage to Coveralls
-        run: mix coveralls.github --only ${{ matrix.typesense }}:true --only nls:true --trace
         if: ${{ matrix.lint && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: mix coveralls.github

@@ -10,6 +10,7 @@ defmodule SearchTest do
   alias OpenApiTypesense.Connection
   alias OpenApiTypesense.MultiSearchResult
   alias OpenApiTypesense.SearchResult
+  alias OpenApiTypesense.SearchResultHit
 
   @embedding MultiSearch.vector_embeddings()
 
@@ -17,19 +18,19 @@ defmodule SearchTest do
     conn = Connection.new()
     map_conn = %{api_key: "xyz", host: "localhost", port: 8108, scheme: "http"}
 
-    name = "shoes"
+    coll_name = "shoes"
 
     schema =
       %{
-        name: name,
+        name: coll_name,
         fields: [
           %{name: "shoe_type", type: "string"},
           %{name: "shoe_description_embedding", type: "float[]", num_dim: 1536},
-          %{name: "#{name}_id", type: "int32"},
+          %{name: "#{coll_name}_id", type: "int32"},
           %{name: "description", type: "string"},
           %{name: "price", type: "string"}
         ],
-        default_sorting_field: "#{name}_id"
+        default_sorting_field: "#{coll_name}_id"
       }
 
     catalog = %Catalog{
@@ -38,7 +39,7 @@ defmodule SearchTest do
       catalogs_id: 1002
     }
 
-    {:ok, %CollectionResponse{name: ^name}} = ExTypesense.create_collection(schema)
+    {:ok, %CollectionResponse{name: ^coll_name}} = ExTypesense.create_collection(schema)
     {:ok, %CollectionResponse{}} = ExTypesense.create_collection(Truck)
 
     with %CollectionResponse{} <- ExTypesense.create_collection(Catalog) do
@@ -46,17 +47,18 @@ defmodule SearchTest do
     end
 
     on_exit(fn ->
-      {:ok, %CollectionResponse{name: ^name}} = ExTypesense.drop_collection(name)
+      {:ok, %CollectionResponse{name: ^coll_name}} = ExTypesense.drop_collection(coll_name)
       {:ok, %CollectionResponse{}} = ExTypesense.drop_collection(Truck)
       {:ok, %CollectionResponse{}} = ExTypesense.drop_collection(Catalog)
     end)
 
-    %{catalog: catalog, coll_name: name, conn: conn, map_conn: map_conn}
+    %{catalog: catalog, coll_name: coll_name, conn: conn, map_conn: map_conn}
   end
 
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -136,6 +138,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -150,6 +153,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -176,6 +180,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -194,6 +199,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -225,6 +231,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -253,6 +260,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -280,6 +288,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -343,6 +352,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -371,6 +381,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -399,6 +410,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": true,
@@ -471,6 +483,7 @@ defmodule SearchTest do
   @tag [
     "30.1": true,
     "30.0": true,
+    "29.1": true,
     "29.0": true,
     "28.0": true,
     "27.1": false,
@@ -512,26 +525,32 @@ defmodule SearchTest do
     searches = [
       %{
         collection: coll_name,
-        q: "*",
+        q: "Boot",
         filter_by: "shoe_type:outdoor",
         query_by: "shoe_type,description",
         exclude_fields: "shoe_description_embedding"
       },
       %{
         collection: coll_name,
-        q: "*",
+        q: "Hiking",
         filter_by: "shoe_type:hiking",
         query_by: "shoe_type,description",
         exclude_fields: "shoe_description_embedding"
       }
     ]
 
-    assert {:ok, %MultiSearchResult{results: []}} =
-             ExTypesense.multi_search(searches, union: true, conn: conn)
-
-    assert {:ok, %MultiSearchResult{results: [%{hits: results} | _rest]}} =
+    assert {:ok, %MultiSearchResult{results: [%{hits: non_union_results} | _rest]}} =
              ExTypesense.multi_search(searches, union: false, conn: map_conn)
 
-    assert [%{document: %{shoe_type: "outdoor"}} | _rest] = results
+    assert [%{document: %{shoe_type: "outdoor"}} | _rest] = non_union_results
+
+    assert {:ok, %MultiSearchResult{results: [%{hits: results} | _rest]}} =
+             ExTypesense.multi_search(searches, union: true, conn: conn)
+
+    assert length(results) === 2
+
+    assert [%SearchResultHit{collection: ^coll_name} | _rest] = results
+
+    assert Enum.sort(Enum.map(results, & &1.document.shoe_type)) == ["hiking", "outdoor"]
   end
 end
