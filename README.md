@@ -1,20 +1,14 @@
 # ExTypesense
 
 <p align="center">
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://raw.githubusercontent.com/typesense/typesense/refs/heads/v31/assets/typesense_logo_dark.svg">
-  <img
-    alt="Typesense logo"
-    src="https://raw.githubusercontent.com/typesense/typesense/refs/heads/v31/assets/typesense_logo.svg"
-    width="230">
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://elixir-lang.org/downloads/logos/elixir-dark.svg">
-  <img
-    alt="Elixir logo"
-    src="https://elixir-lang.org/downloads/logos/elixir-light.svg"
-    width="130">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/typesense/typesense/refs/heads/v31/assets/typesense_logo_dark.svg">
+    <img alt="Typesense logo" src="https://raw.githubusercontent.com/typesense/typesense/refs/heads/v31/assets/typesense_logo.svg">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://elixir-lang.org/downloads/logos/elixir-light.svg">
+    <img alt="Elixir logo" src="https://elixir-lang.org/downloads/logos/elixir-dark.svg" height="65" width="140">
+  </picture>
 </p>
 
 <p align="center">

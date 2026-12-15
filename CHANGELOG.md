@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## major.minor.patch (yyyy.mm.dd)
 
+## 2.3.5 (2026.12.15)
+
+### Chore
+
+* Update coveralls not picking the right Typesense version.
+* Elixir Logo not rendered/sized properly.
+
 ## 2.3.4 (2026.12.14)
 
 ### Chore
