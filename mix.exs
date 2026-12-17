@@ -2,7 +2,7 @@ defmodule ExTypesense.MixProject do
   use Mix.Project
 
   @source_url "https://github.com/jaeyson/ex_typesense"
-  @version "2.3.5"
+  @version "2.3.6"
 
   def project do
     [
@@ -46,7 +46,7 @@ defmodule ExTypesense.MixProject do
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:open_api_typesense, "~> 1.3"},
-      {:ecto, "~> 3.14.0"}
+      {:ecto, "~> 3.14"}
     ]
   end
 
